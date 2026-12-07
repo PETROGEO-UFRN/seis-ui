@@ -1,6 +1,10 @@
 {
   "name": "seis-ui",
   "version": "2.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PETROGEO-UFRN/seis-ui.git"
+  },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
