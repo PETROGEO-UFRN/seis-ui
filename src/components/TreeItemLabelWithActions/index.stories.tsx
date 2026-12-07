@@ -4,6 +4,8 @@ import { action } from '@storybook/addon-actions';
 import { SimpleTreeView } from '@mui/x-tree-view';
 import { TreeItem } from '@mui/x-tree-view';
 
+import FolderRoundedIcon from '@mui/icons-material/FolderRounded';
+
 import TreeItemLabelWithActions from './';
 
 type Story = StoryObj<typeof TreeItemLabelWithActions>;
@@ -84,6 +86,17 @@ export const WithExtraActions: Story = {
     onRemove: () => action('Clicked delete!'),
     onUpdate: () => action('Clicked update!'),
     ExtraActions: <button onClick={() => action('Clicked extra action!')}>Custom</button>,
+  },
+  parameters: {
+    isSmallBox: true,
+  },
+};
+
+export const ReadOnlyWithIcon: Story = {
+  args: {
+    labelText: 'Label',
+    icon: <FolderRoundedIcon fontSize="small" color="primary" />,
+    ExtraActions: <FolderRoundedIcon fontSize="small" color="disabled" />,
   },
   parameters: {
     isSmallBox: true,
