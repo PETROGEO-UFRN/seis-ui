@@ -11,10 +11,12 @@ import {
   StretchedLink,
   ActionsBox,
   CustomTextField,
+  ReadOnlyLabel,
 } from "./styles"
 
 interface ILabelContentProps {
   labelText: string
+  icon?: ReactNode
   href?: string
   ExtraActions?: ReactNode
   onRemove?(): void
@@ -24,6 +26,7 @@ interface ILabelContentProps {
 
 export default function TreeItemLabelWithActions({
   labelText,
+  icon,
   href,
   ExtraActions,
   onRemove,
@@ -47,20 +50,26 @@ export default function TreeItemLabelWithActions({
   return (
     <Container>
       {href && <StretchedLink href={href} />}
-      <CustomTextField
-        id={`label-${labelText}`}
-        type="text"
-        size="small"
-        value={labelTextEditing}
-        $isLoadingUpdate={isLoadingUpdate}
+      {icon}
+      {/* *** the text field only exists to rename; without onUpdate the label is plain text */}
+      {onUpdate ? (
+        <CustomTextField
+          id={`label-${labelText}`}
+          type="text"
+          size="small"
+          value={labelTextEditing}
+          $isLoadingUpdate={isLoadingUpdate}
 
-        onChange={(event) => setLabelTextEditing(event.target.value)}
-        onKeyDown={(event) => event.stopPropagation()}
-        onClick={(event) => {
-          event.preventDefault()
-          event.stopPropagation()
-        }}
-      />
+          onChange={(event) => setLabelTextEditing(event.target.value)}
+          onKeyDown={(event) => event.stopPropagation()}
+          onClick={(event) => {
+            event.preventDefault()
+            event.stopPropagation()
+          }}
+        />
+      ) : (
+        <ReadOnlyLabel>{labelText}</ReadOnlyLabel>
+      )}
 
       <ActionsBox>
         {ExtraActions && ExtraActions}
